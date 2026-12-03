@@ -1,0 +1,155 @@
+*{
+  padding: 0;
+  box-sizing: border-box
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #25243a;
+  padding: 30px;
+  
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #7055c7;
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 16px;
+  color: #77758a
+}
+
+header {
+  margin-bottom: 35px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #353348;
+}
+
+.card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.card h3 {
+  color: #7055c7;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #77758a;
+}
+
+.actions {
+  margin: 25px 0;
+}
+
+button {
+  background: #7055c7;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.cats {
+  margin-top: 30px;
+}
+
+.cat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 15px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.cat-card h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+  color: #7055c7;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.summary-cards .card {
+  margin-bottom: 0;
+}
+
+.cat-form {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 14px;
+  margin: 20px 0;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.cat-form h2 {
+  color: #7055c7;
+  margin-bottom: 20px;
+}
+
+.cat-form label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: bold;
+  color: #353348;  
+}
+
+.cat-form input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fafafa
+}
+
+.cat-form input:focus {
+  outline: none;
+  border-color: #7055c7;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-buttons button {
+  cursor: pointer;
+
+}
+
+.profile-photo {
+  width: 150px;
+  height: 150px;
+  margin: 20px auto;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
