@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do Gato | Cat Manager</title>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Cat Manager</h1>
+    <p>Perfil do seu gato</p>
+  </header>
+
+<main>
+  <a href="Index.html">Voltar ao painel</a>
+  
+<section id="catProfile">
+
+  <div class="profile-photo">
+    <img id="profileImage" src="https://placehold.co/150x150" alt="Foto do gato">
+  </div>
+  
+    <h2 id="profileName">Nome do gato</h2>
+<div class="profile-info">
+
+  <h3>Informações gerais</h3>
+  <p id="profileAge">Idade:</p>
+  <p id="profileWeight">Peso:</p>
+  <p id="profileSex">Sexo: Não informado</p>
+  <p id="profileBreed">Raça: Não informada</p>
+
+  <p id="profileBirth">Nascimento: Não informado</p>
+  <button id="editProfile">
+    Editar informações
+  </button>
+
+  <form id="editProfileForm" hidden>
+    <h3>Editar informações</h3>
+
+    <label for="editSex">Sexo:</label>
+    <select id="editSex">
+      <option value="">Selecione</option>
+      <option value="Macho">Macho</option>
+      <option value="Fêmea">Fêmea</option> 
+    </select>
+
+    <label for="editBreed">Raça:</label>
+    <input type="text" id="editBreed"
+      placeholder="Ex: Siamês, SRD">
+
+    <label for="editBirth">Data de nascimento</label>
+    <input type="date" id="editBirth">
+
+    <button type="submit">Salvar informações</button>
+    <button type="button" id="cancelEdit">Cancelar</button>
+  </form>
+
+</div>
+  
+  </section>
+
+</main>
+
+<script src="Perfil.js"></script>
+  
+</body>
+</html>
