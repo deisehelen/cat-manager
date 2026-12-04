@@ -85,7 +85,7 @@ function renderCats() {
         profileButton.addEventListener("click", function() {
             localStorage.setItem("selectedCat", JSON.stringify(cat));
             localStorage.setItem("selectedCatIndex", index);
-            window.location.href = "Perfil.html";
+            window.location.href = "perfil.html";
         });
 
         catCard.appendChild(profileButton);
