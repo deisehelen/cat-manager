@@ -144,7 +144,7 @@ button {
   width: 150px;
   height: 150px;
   margin: 20px auto;
-  border-radius: 50%;
+  border-radius: 18px;
   overflow: hidden;
 }
 
