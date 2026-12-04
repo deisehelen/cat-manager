@@ -3,9 +3,11 @@ const selectedCat = JSON.parse(
 );
 
 function renderProfile() {
+  const profileImage = document.getElementById("profileImage");
+  profileImage.src = selectedCat.foto || "gato-padrao.jpg";
+  
   document.getElementById("profileName").textContent = 
     selectedCat.nome;
-
   document.getElementById("profileAge").textContent = 
     "Idade: " + selectedCat.idade + " anos";
   document.getElementById("profileWeight").textContent = 
@@ -19,29 +21,46 @@ function renderProfile() {
 }
 
 if (selectedCat) {
-  document.getElementById("profileName").textContent =
-    selectedCat.nome;
-  document.getElementById("profileAge").textContent = 
-    "Idade: " + selectedCat.idade + " anos";
-  document.getElementById("profileWeight").textContent = 
-    "Peso: " + selectedCat.peso + " kg";
-  document.getElementById("profileSex").textContent = 
-    "Sexo: " + (selectedCat.sexo || "Não informado");
-  document.getElementById("profileBreed").textContent = 
-    "Raça: " + (selectedCat.raca || "Não informada");
-  document.getElementById("profileBirth").textContent = 
-    "Nascimento: " + (selectedCat.nascimento || "Não informado");
+ renderProfile();
   
 } else {
   document.getElementById("catProfile").textContent = 
     "Nenhum gato foi selecionado.";
-  editProfileButton.hidden = true;
 } 
 
 const editProfileButton = document.getElementById("editProfile");
 const editProfileForm = document.getElementById("editProfileForm");
 const cancelEdit = document.getElementById("cancelEdit");
+const photoInput = document.getElementById("photoInput");
+const changePhotoButton = document.getElementById("changePhoto");
 
+changePhotoButton.addEventListener("click", function() {
+  photoInput.click();
+});
+
+photoInput.addEventListener("change", function() {
+  const file = photoInput.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function() {
+    const index = Number(
+      localStorage.getItem("selectedCatIndex")
+    );
+    const cats = JSON.parse(
+      localStorage.getItem("cats")
+    ) || [];
+    if (!cats[index]) return;
+    cats[index].foto = reader.result;
+    localStorage.setItem("cats", JSON.stringify(cats));
+    selectedCat.foto = reader.result;
+    document.getElementById("profileImage").src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+if (!selectedCat) {
+  editProfileButton.hidden = true;
+}
 
 cancelEdit.addEventListener("click", function() {
   editProfileForm.reset();
