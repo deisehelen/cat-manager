@@ -4,7 +4,7 @@ Cat Manager é uma aplicação web desenvolvida para facilitar o gerenciamento d
 
 O projeto foi desenvolvido como forma de aprendizado e prática em desenvolvimento web, utilizando tecnologias fundamentais do Front-end.
 
-![Cat Manager](cat-manager.png)
+![Cat Manager](cat-manager.jpg)
 
 ✨ Funcionalidades
 
