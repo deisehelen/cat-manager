@@ -4,138 +4,298 @@ const catForm = document.getElementById("catForm");
 const catCount = document.getElementById("catCount");
 const cancelCat = document.getElementById("cancelCat");
 
+const catName = document.getElementById("catName");
+const catAge = document.getElementById("catAge");
+const catWeight = document.getElementById("catWeight");
+const catSex = document.getElementById("catSex");
+const catBreed = document.getElementById("catBreed");
+const catBirth = document.getElementById("catBirth");
+const catPhoto = document.getElementById("catPhoto");
+const catObservations = document.getElementById("catObservations");
+const formTitle = document.getElementById("formTitle");
+
+const DEFAULT_CAT_IMAGE =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg"
+      width="400" height="300" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#eeeaf7"/>
+      <text x="200" y="155" text-anchor="middle"
+        font-size="75">🐱</text>
+      <text x="200" y="220" text-anchor="middle"
+        font-family="Arial" font-size="18" fill="#7055c7">
+        Cat Manager
+      </text>
+    </svg>
+  `);
+
 let cats = JSON.parse(localStorage.getItem("cats")) || [];
-let editingCat = null;
+let editingCatIndex = null;
+
+function saveCats() {
+  localStorage.setItem("cats", JSON.stringify(cats));
+}
+
+function getAgeText(age) {
+  if (!age) return "Idade não informada";
+
+  const value = String(age).trim();
+
+  if (/^\d+([,.]\d+)?$/.test(value)) {
+    return "Idade: " + value + " anos";
+  }
+
+  return "Idade: " + value;
+}
 
 function renderCats() {
-    catList.innerHTML = "";
+  catList.innerHTML = "";
 
-    if (catCount) {
-        catCount.textContent = cats.length +
-            (cats.length === 1
-                ? " gato cadastrado"
-                : " gatos cadastrados");
-    }
+  catCount.textContent =
+    cats.length +
+    (cats.length === 1
+      ? " gato cadastrado"
+      : " gatos cadastrados");
 
-    if (cats.length === 0) {
-        catList.innerHTML =
-            "<p>Seus próximos cadastros aparecerão aqui.</p>";
-    }
+  if (cats.length === 0) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "empty-message";
 
-    cats.forEach(function(cat, index) {
+    const message = document.createElement("p");
+    message.textContent =
+      "Ainda não há gatinhos cadastrados. Que tal adicionar o primeiro? 🐱";
 
-        const catCard = document.createElement("div");
-        catCard.classList.add("cat-card");
+    emptyMessage.appendChild(message);
+    catList.appendChild(emptyMessage);
+    return;
+  }
 
-        const titulo = document.createElement("h3");
-        titulo.textContent = cat.nome;
+  cats.forEach(function(cat, index) {
 
-        const textoIdade = document.createElement("p");
-        textoIdade.textContent = "Idade: " + cat.idade + " anos";
+    const catCard = document.createElement("article");
+    catCard.className = "cat-card";
 
-        const textoPeso = document.createElement("p");
-        textoPeso.textContent = "Peso: " + cat.peso + " kg";
+    const photo = document.createElement("img");
+    photo.className = "cat-card-photo";
+    photo.src = cat.foto || DEFAULT_CAT_IMAGE;
+    photo.alt = "Foto de " + cat.nome;
+    photo.onerror = function() {
+      this.onerror = null;
+      this.src = DEFAULT_CAT_IMAGE;
+    };
 
-        catCard.appendChild(titulo);
-        catCard.appendChild(textoIdade);
-        catCard.appendChild(textoPeso);
+    const content = document.createElement("div");
+    content.className = "cat-card-content";
 
-        const editButton = document.createElement("button");
+    const title = document.createElement("h3");
+    title.textContent = cat.nome;
 
-        editButton.textContent = "Editar";
+    const age = document.createElement("p");
+    age.className = "cat-card-info";
+    age.textContent = getAgeText(cat.idade);
 
-        editButton.addEventListener("click", function() {
-            editingCat = cat;
+    const sex = document.createElement("p");
+    sex.className = "cat-card-info";
+    sex.textContent = "Sexo: " + (cat.sexo || "Não informado");
 
-            document.getElementById("catName").value = cat.nome;
-            document.getElementById("catAge").value = cat.idade;
-            document.getElementById("catWeight").value = cat.peso;
+    const breed = document.createElement("p");
+    breed.className = "cat-card-info";
+    breed.textContent = "Raça: " + (cat.raca || "Não informada");
 
-            catForm.hidden = false;
-        });
+    const weight = document.createElement("p");
+    weight.className = "cat-card-info";
+    weight.textContent = "Peso: " + cat.peso + " kg";
 
-        catCard.appendChild(editButton);
+    const observations = document.createElement("div");
+    observations.className = "cat-observations";
 
-        const deleteButton = document.createElement("button");
+    const observationsTitle = document.createElement("strong");
+    observationsTitle.textContent = "Observações";
 
-        deleteButton.textContent = "Excluir";
+    const observationsText = document.createElement("p");
+    observationsText.textContent =
+      cat.observacoes || "Nenhuma observação cadastrada.";
 
-        deleteButton.addEventListener("click", function() {
-            const confirmar = confirm(
-                "Deseja excluir " + cat.nome + "?"
-            );
+    observations.appendChild(observationsTitle);
+    observations.appendChild(observationsText);
 
-            if (confirmar) {
-                cats = cats.filter(function(item) {
-                    return item !== cat;
-                });
+    const actions = document.createElement("div");
+    actions.className = "cat-card-actions";
 
-                localStorage.setItem("cats", JSON.stringify(cats));
+    const profileButton = document.createElement("button");
+    profileButton.textContent = "Ver perfil";
 
-                renderCats();
-            }
-        });
-
-        catCard.appendChild(deleteButton);
-
-        const profileButton = document.createElement("button");
-
-        profileButton.textContent = "Ver perfil";
-
-        profileButton.addEventListener("click", function() {
-            localStorage.setItem("selectedCat", JSON.stringify(cat));
-            localStorage.setItem("selectedCatIndex", index);
-            window.location.href = "perfil.html";
-        });
-
-        catCard.appendChild(profileButton);
-
-        catList.appendChild(catCard);
+    profileButton.addEventListener("click", function() {
+      localStorage.setItem("selectedCat", JSON.stringify(cat));
+      localStorage.setItem("selectedCatIndex", index);
+      window.location.href = "perfil.html";
     });
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Editar";
+    editButton.className = "edit-button";
+
+    editButton.addEventListener("click", function() {
+      editingCatIndex = index;
+
+      catName.value = cat.nome || "";
+      catAge.value = cat.idade || "";
+      catWeight.value = cat.peso || "";
+      catSex.value = cat.sexo || "";
+      catBreed.value = cat.raca || "";
+      catBirth.value = cat.nascimento || "";
+      catObservations.value = cat.observacoes || "";
+
+      catPhoto.value = "";
+
+      formTitle.textContent = "Editar " + cat.nome;
+      catForm.hidden = false;
+
+      catForm.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Excluir";
+    deleteButton.className = "delete-button";
+
+    deleteButton.addEventListener("click", function() {
+      const confirmar = confirm(
+        "Deseja realmente excluir " + cat.nome + "?"
+      );
+
+      if (confirmar) {
+        cats.splice(index, 1);
+        saveCats();
+
+        localStorage.removeItem("selectedCat");
+        localStorage.removeItem("selectedCatIndex");
+
+        renderCats();
+      }
+    });
+
+    actions.appendChild(profileButton);
+    actions.appendChild(editButton);
+    actions.appendChild(deleteButton);
+
+    content.appendChild(title);
+    content.appendChild(age);
+    content.appendChild(sex);
+    content.appendChild(breed);
+    content.appendChild(weight);
+    content.appendChild(observations);
+    content.appendChild(actions);
+
+    catCard.appendChild(photo);
+    catCard.appendChild(content);
+
+    catList.appendChild(catCard);
+  });
+}
+
+function resetCatForm() {
+  catForm.reset();
+  editingCatIndex = null;
+  formTitle.textContent = "Cadastrar gatinho";
+  catForm.hidden = true;
+}
+
+function readPhoto(file) {
+  return new Promise(function(resolve, reject) {
+    if (!file) {
+      resolve(null);
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      reject(new Error("Selecione um arquivo de imagem."));
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+      resolve(reader.result);
+    };
+
+    reader.onerror = function() {
+      reject(new Error("Não foi possível carregar a foto."));
+    };
+
+    reader.readAsDataURL(file);
+  });
 }
 
 addCatButton.addEventListener("click", function() {
-    editingCat = null;
-    catForm.reset();
-    catForm.hidden = false;
+  resetCatForm();
+  catForm.hidden = false;
+
+  catForm.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 });
 
-cancelCat.addEventListener("click", function() {
-    catForm.reset();
-    catForm.hidden = true;
-    editingCat = null;
-});
+cancelCat.addEventListener("click", resetCatForm);
 
-catForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+catForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-    const nome = document.getElementById("catName").value.trim();
-    const idade = document.getElementById("catAge").value.trim();
-    const peso = document.getElementById("catWeight").value;
+  const nome = catName.value.trim();
+  const idade = catAge.value.trim();
+  const peso = catWeight.value;
 
-    if (editingCat !== null) {
+  if (!nome || !idade || !peso) {
+    alert("Preencha os campos obrigatórios.");
+    return;
+  }
 
-        editingCat.nome = nome;
-        editingCat.idade = idade;
-        editingCat.peso = peso;
+  try {
+    const newPhoto = await readPhoto(catPhoto.files[0]);
 
-        editingCat = null;
+    const catData = {
+      nome: nome,
+      idade: idade,
+      peso: peso,
+      sexo: catSex.value,
+      raca: catBreed.value.trim(),
+      nascimento: catBirth.value,
+      observacoes: catObservations.value.trim()
+    };
+
+    if (editingCatIndex !== null) {
+
+      const existingCat = cats[editingCatIndex];
+
+      if (!existingCat) {
+        alert("Não foi possível localizar esse gato.");
+        return;
+      }
+
+      catData.foto = newPhoto || existingCat.foto || "";
+
+      cats[editingCatIndex] = {
+        ...existingCat,
+        ...catData
+      };
 
     } else {
 
-        cats.push({
-            nome: nome,
-            idade: idade,
-            peso: peso
-        });
+      catData.foto = newPhoto || "";
+      cats.push(catData);
+
     }
 
-    localStorage.setItem("cats", JSON.stringify(cats));
-
+    saveCats();
     renderCats();
+    resetCatForm();
 
-    catForm.reset();
-    catForm.hidden = true;
+  } catch (error) {
+    alert(error.message || "Não foi possível salvar os dados.");
+  }
 });
 
 renderCats();
