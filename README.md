@@ -30,7 +30,7 @@ Desenvolver uma aplicação prática que facilite a organização das informaç�
 🚀 Acesso ao projeto
 [Visualizar Cat Manager](https://deisehelen.github.io/cat-manager/index.htm)l
 
-Em desenvolvimento.
+Status: Em desenvolvimento.
 
 👩‍💻 Desenvolvido por
 
