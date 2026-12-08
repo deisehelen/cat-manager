@@ -1,155 +1,476 @@
-*{
+* {
+  margin: 0;
   padding: 0;
-  box-sizing: border-box
+  box-sizing: border-box;
 }
 
 body {
   font-family: Arial, sans-serif;
-  background: #f5f6fa;
+  background: #f5f4fa;
   color: #25243a;
   padding: 30px;
-  
+  line-height: 1.5;
 }
 
-h1 {
-  font-size: 22px;
-  font-weight: 600;
-  color: #7055c7;
-  margin-bottom: 12px;
-}
-
-p {
-  font-size: 16px;
-  color: #77758a
+main {
+  max-width: 1100px;
+  margin: auto;
 }
 
 header {
-  margin-bottom: 35px;
+  max-width: 1100px;
+  margin: 0 auto 35px;
+}
+
+h1 {
+  font-size: 27px;
+  color: #7055c7;
+  margin-bottom: 5px;
 }
 
 h2 {
-  font-size: 20px;
-  margin-bottom: 20px;
+  font-size: 21px;
+  margin-bottom: 8px;
   color: #353348;
 }
 
-.card {
-  background: #ffffff;
-  padding: 22px;
-  border-radius: 14px;
-  margin-bottom: 15px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-}
-
-.card h3 {
+h3 {
   color: #7055c7;
-  font-size: 17px;
-  margin-bottom: 10px;
 }
 
-.card p {
+p {
   color: #77758a;
-}
-
-.actions {
-  margin: 25px 0;
+  font-size: 14px;
 }
 
 button {
   background: #7055c7;
   color: white;
   border: none;
-  padding: 13px 22px;
-  border-radius: 10px;
-  font-size: 15px;
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-size: 14px;
   font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
+button:hover {
+  background: #5940aa;
+  transform: translateY(-1px);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #967fe0;
+  outline-offset: 2px;
+}
+
+.dashboard,
+.registration-section,
 .cats {
-  margin-top: 30px;
-}
-
-.cat-card {
-  background: white;
-  padding: 20px;
-  border-radius: 14px;
-  margin-top: 15px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-}
-
-.cat-card h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
-  color: #7055c7;
+  margin-bottom: 35px;
 }
 
 .summary-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
 }
 
-.summary-cards .card {
-  margin-bottom: 0;
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.summary-icon {
+  background: #f0ebff;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.summary-card h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
 }
 
 .cat-form {
-  background: #ffffff;
-  padding: 22px;
-  border-radius: 14px;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
   margin: 20px 0;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
 }
 
 .cat-form h2 {
   color: #7055c7;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
-.cat-form label {
-  display: block;
-  margin-bottom: 7px;
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 14px;
   font-weight: bold;
-  color: #353348;  
+  color: #353348;
 }
 
-.cat-form input {
-  display: block;
+input,
+select,
+textarea {
   width: 100%;
   padding: 12px;
-  margin-bottom: 16px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 15px;
-  background: #fafafa
+  border: 1px solid #dedce8;
+  border-radius: 9px;
+  font-size: 14px;
+  background: #faf9fd;
+  color: #353348;
+  font-family: inherit;
 }
 
-.cat-form input:focus {
+input:focus,
+select:focus,
+textarea:focus {
   outline: none;
   border-color: #7055c7;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
 }
 
 .form-buttons {
   display: flex;
   gap: 10px;
+  margin-top: 22px;
   flex-wrap: wrap;
 }
 
-.form-buttons button {
-  cursor: pointer;
+.secondary-button {
+  background: #e9e6f1;
+  color: #514b68;
+}
 
+.secondary-button:hover {
+  background: #dcd7e9;
+}
+
+.cat-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 20px;
+}
+
+.cat-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(0,0,0,0.09);
+}
+
+.cat-card-photo {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  background: #eeeaf7;
+}
+
+.cat-card-content {
+  padding: 17px;
+}
+
+.cat-card h3 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.cat-card-info {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.cat-observations {
+  background: #f7f5fc;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 13px;
+  min-height: 65px;
+}
+
+.cat-observations strong {
+  display: block;
+  font-size: 12px;
+  color: #7055c7;
+  margin-bottom: 4px;
+}
+
+.cat-observations p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.cat-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.cat-card-actions button {
+  flex: 1;
+  padding: 9px 7px;
+  font-size: 12px;
+}
+
+.edit-button {
+  background: #e9e4fa;
+  color: #6249b1;
+}
+
+.edit-button:hover {
+  background: #dcd3f6;
+}
+
+.delete-button {
+  background: #fce9ec;
+  color: #c34c60;
+}
+
+.delete-button:hover {
+  background: #f7d8de;
+}
+
+.empty-message {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.empty-message p {
+  font-size: 15px;
+}
+
+footer {
+  max-width: 1100px;
+  margin: 50px auto 0;
+  text-align: center;
+  border-top: 1px solid #e5e2ed;
+  padding-top: 20px;
+}
+
+/* PERFIL INDIVIDUAL */
+
+#catProfile {
+  max-width: 750px;
+  margin: 25px auto;
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
 }
 
 .profile-photo {
-  width: 150px;
-  height: 150px;
-  margin: 20px auto;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 20px;
   border-radius: 18px;
   overflow: hidden;
+  background: #eeeaf7;
 }
 
 .profile-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+#profileName {
+  text-align: center;
+  color: #7055c7;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.profile-info {
+  background: #f8f7fc;
+  padding: 22px;
+  border-radius: 13px;
+  margin-top: 20px;
+}
+
+.profile-info h3 {
+  margin-bottom: 15px;
+}
+
+.profile-info p {
+  padding: 9px 0;
+  border-bottom: 1px solid #e9e6f1;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#editProfileForm {
+  margin-top: 22px;
+}
+
+#editProfileForm .form-group {
+  margin-bottom: 15px;
+}
+
+#changePhoto {
+  display: block;
+  margin: 0 auto;
+}
+
+#catProfile > a {
+  color: #7055c7;
+}
+
+#profileObservations {
+  background: #f0ebff;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .section-heading > button {
+    width: 100%;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cat-card-photo {
+    height: 135px;
+  }
+
+  .cat-card-content {
+    padding: 12px;
+  }
+
+  .cat-card h3 {
+    font-size: 16px;
+  }
+
+  .cat-card-info {
+    font-size: 12px;
+  }
+
+  .cat-card-actions {
+    flex-direction: column;
+  }
+
+  .cat-card-actions button {
+    width: 100%;
+  }
+
+  .cat-observations {
+    padding: 9px;
+  }
+
+  .cat-observations p {
+    font-size: 12px;
+  }
+
+  #catProfile {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cat-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-card-photo {
+    height: 190px;
+  }
+}
+
+.profile-photo {
+  position: relative;
+}
+
+#changePhoto {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
