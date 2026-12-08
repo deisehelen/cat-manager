@@ -1,73 +1,123 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7055c7">
   <title>Perfil do Gato | Cat Manager</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header>
+  <header class="main-header">
     <h1>Cat Manager</h1>
-    <p>Perfil do seu gato</p>
+    <p>Perfil do seu gatinho</p>
   </header>
 
-<main>
-  <a href="index.html">Voltar ao painel</a>
-  
-<section id="catProfile">
+  <main>
 
-  <div class="profile-photo">
-    <img id="profileImage" src="gato-padrao.jpg" alt="Foto do gato">
-  </div>
+    <a href="index.html">← Voltar ao painel</a>
 
-  <input type="file" id="photoInput" accept="image/*" hidden>
+    <section id="catProfile">
 
-  <button id="changePhoto">Alterar foto</button>
-  
-    <h2 id="profileName">Nome do gato</h2>
-<div class="profile-info">
+      <div class="profile-photo">
+        <img id="profileImage" src="" alt="Foto do gato">
 
-  <h3>Informações gerais</h3>
-  <p id="profileAge">Idade:</p>
-  <p id="profileWeight">Peso:</p>
-  <p id="profileSex">Sexo: Não informado</p>
-  <p id="profileBreed">Raça: Não informada</p>
+        <button id="changePhoto" type="button"
+          aria-label="Alterar foto" title="Alterar foto">
+        ✏️
+      </button>
+    </div>
 
-  <p id="profileBirth">Nascimento: Não informado</p>
-  <button id="editProfile">
-    Editar informações
-  </button>
+      <input type="file" id="photoInput" accept="image/*" hidden>
+        
+      <h2 id="profileName">Nome do gato</h2>
 
-  <form id="editProfileForm" hidden>
-    <h3>Editar informações</h3>
+      <div class="profile-info">
 
-    <label for="editSex">Sexo:</label>
-    <select id="editSex">
-      <option value="">Selecione</option>
-      <option value="Macho">Macho</option>
-      <option value="Fêmea">Fêmea</option> 
-    </select>
+        <h3>Informações gerais</h3>
 
-    <label for="editBreed">Raça:</label>
-    <input type="text" id="editBreed"
-      placeholder="Ex: Siamês, SRD">
+        <p id="profileAge"></p>
+        <p id="profileWeight"></p>
+        <p id="profileSex"></p>
+        <p id="profileBreed"></p>
+        <p id="profileBirth"></p>
 
-    <label for="editBirth">Data de nascimento</label>
-    <input type="date" id="editBirth">
+        <div id="profileObservations">
+          <strong>Observações</strong>
+          <p id="profileObservationText"></p>
+        </div>
 
-    <button type="submit">Salvar informações</button>
-    <button type="button" id="cancelEdit">Cancelar</button>
-  </form>
+        <button id="editProfile" type="button">
+          Editar informações
+        </button>
 
-</div>
-  
-  </section>
+        <form id="editProfileForm" hidden>
 
-</main>
+          <h3>Editar informações</h3>
 
-<script src="perfil.js"></script>
-  
+          <div class="form-group">
+            <label for="editName">Nome:</label>
+            <input type="text" id="editName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="editAge">Idade:</label>
+            <input type="text" id="editAge" required>
+          </div>
+
+          <div class="form-group">
+            <label for="editWeight">Peso (kg):</label>
+            <input type="number" id="editWeight"
+              step="0.1" min="0.1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="editSex">Sexo:</label>
+            <select id="editSex">
+              <option value="">Não informado</option>
+              <option value="Macho">Macho</option>
+              <option value="Fêmea">Fêmea</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editBreed">Raça:</label>
+            <input type="text" id="editBreed"
+              placeholder="Ex: Siamês, SRD">
+          </div>
+
+          <div class="form-group">
+            <label for="editBirth">Data de nascimento:</label>
+            <input type="date" id="editBirth">
+          </div>
+
+          <div class="form-group">
+            <label for="editObservations">Observações:</label>
+            <textarea id="editObservations"
+              placeholder="Informações importantes sobre o gatinho..."></textarea>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit">Salvar informações</button>
+
+            <button type="button" id="cancelEdit"
+              class="secondary-button">
+              Cancelar
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="perfil.js"></script>
+
 </body>
 </html>
