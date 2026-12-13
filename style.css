@@ -303,7 +303,6 @@ footer {
   padding-top: 20px;
 }
 
-/* PERFIL INDIVIDUAL */
 
 #catProfile {
   max-width: 750px;
@@ -473,4 +472,359 @@ footer {
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5def3;
+}
+
+.tab-button {
+  flex-shrink: 0;
+  padding: 10px 116px;
+  border:none;
+  border-radius: 10px;
+  background: #eeeaf7;
+  color: #7055c7;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tab-button.active {
+  background: #7055c7;
+  color: white;
+}
+
+.tab-button:hover {
+  background: #dcd3f2;
+}
+
+.tab-button.active:hover {
+  background: #5e45ad;
+}
+
+.tab-painel {
+  padding: 20px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.tab-painel h3 {
+  color: #7055c7;
+  margin-top: 0;
+}
+
+.tab-painel[hidden] {
+  display: none;
+}
+
+#vaccineForm {
+  margin-bottom: 25px;
+  padding: 18px;
+  background: #f8f6fc;
+  border-radius: 14px;
+}
+
+#vaccineForm h4 {
+  color: #7055c7;
+}
+
+#vaccineForm .form-group {
+  margin-bottom: 15px;
+}
+
+#vaccineForm input,
+#vaccineForm textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#vaccineList {
+  margin-top: 25px;
+}
+
+.vaccine-card {
+  background: #f8f6fc;
+  border: 1px solid #e5def3;
+  border-left: 4px solid #7055c7;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 15px;
+}
+
+.vaccine-card h4 {
+  color: #7055c7;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.vaccine-card p {
+  color: #555;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.vaccine-card button {
+  margin-top: 12px;
+  background: #f3e5e5;
+  color: #a94442;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+
+#medicineList {
+  margin-top: 25px;
+}
+
+#medicineList > h4 {
+  color: #7055c7;
+  margin-bottom: 15px;
+}
+
+.medicine-card {
+  background: #f8f6fc;
+  border: 1px solid #e5def3;
+  border-left: 5px solid #7055c7;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 15px;
+}
+
+.medicine-card h4 {
+  color: #7055c7;
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.medicine-card p {
+  color: #555;
+  font-size: 14px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.medicine-card button {
+  margin-top: 12px;
+  background: #eeeaf7;
+  color: #7055c7;
+  border: 1px solid #dcd3f2;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.medicine-card button:hover {
+  background: #7055c7;
+  color: white;
+}
+
+#healthTab,
+#medicineTab,
+#routineTab,
+#behaviorTab {
+  background: #fff;
+  border: 1px solid #e9e2f5;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+#healthTab h3,
+#medicineTab h3,
+#routineTab h3,
+#behaviorTab h3 {
+  color: #7055c7;
+  font-size: 21px;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+#healthTab h4,
+#medicineTab h4,
+#routineTab h4,
+#behaviorTab h4 {
+  color: #7055c7;
+}
+
+#healthTab .form-group,
+#medicineTab .form-group,
+#routineTab .form-group,
+#behaviorTab .form-group {
+  margin-bottom: 17px;
+}
+
+#healthTab label,
+#medicineTab label,
+#routineTab label,
+#behaviorTab label {
+  display: block;
+  color: #51466b;
+  font-weight: 600;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+#healthTab input,
+#medicineTab input,
+#routineTab input,
+#behaviorTab input,
+#healthTab textarea,
+#medicineTab textarea,
+#routineTab textarea,
+#behaviorTab textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #ded6ee;
+  border-radius: 10px;
+  background: #faf9fd;
+  color: #333;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+#healthTab textarea,
+#medicineTab textarea,
+#routineTab textarea,
+#behaviorTab textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#healthTab input:focus,
+#medicineTab input:focus,
+#routineTab input:focus,
+#behaviorTab input:focus,
+#healthTab textarea:focus,
+#medicineTab textarea:focus,
+#routineTab textarea:focus,
+#behaviorTab textarea:focus {
+  border-color: #7055c7;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(112, 85, 199, 0.12);
+}
+
+#healthTab form button,
+#medicineTab form button,
+#routineTab form button,
+#behaviorTab form button {
+  background: #7055c7;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#healthTab form button:hover,
+#medicineTab form button:hover,
+#routineTab form button:hover,
+#behaviorTab form button:hover {
+  background: #5e45ad;
+}
+
+.vaccine-card,
+.medicine-card,
+.routine-card,
+.behavior-card {
+  background: #f8f6fc;
+  border: 1px solid #e5def3;
+  border-left: 5px solid #7055c7;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 15px;
+}
+
+.vaccine-card h4,
+.medicine-card h4,
+.routine-card h4,
+.behavior-card h4 {
+  margin-top: 0;
+  color: #7055c7;
+}
+
+.vaccine-card p,
+.medicine-card p,
+.routine-card p,
+.behavior-card p {
+  color: #554d65;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.vaccine-card button,
+.medicine-card button,
+.routine-card button,
+.behavior-card button {
+  background: #eeeaf7;
+  color: #7055c7;
+  border: 1px solid #dcd3f2;
+  border-radius: 8px;
+  padding: 9px 14px;
+  margin-top: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.vaccine-card button:hover,
+.medicine-card button:hover,
+.routine-card button:hover,
+.behavior-card button:hover {
+  background: #7055c7;
+  color: white;
+}
+
+#vaccineList,
+#medicineList,
+#routineList,
+#behaviorList {
+  margin-top: 25px;
+}
+
+#vaccineList > h4,
+#medicineList > h4,
+#routineList > h4,
+#behaviorList > h4 {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 600px) {
+  #healthTab,
+  #medicineTab,
+  #routineTab,
+  #behaviorTab {
+    padding: 15px;
+  }
+
+  #healthTab h3,
+  #medicineTab h3,
+  #routineTab h3,
+  #behaviorTab h3 {
+    font-size: 19px;
+  }
+
+  #healthTab form button,
+  #medicineTab form button,
+  #routineTab form button,
+  #behaviorTab form button {
+    width: 100%;
+  }
 }
