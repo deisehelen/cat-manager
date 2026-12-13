@@ -1,123 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7055c7" />
+    <title>Perfil do Gato | Cat Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#7055c7">
-  <title>Perfil do Gato | Cat Manager</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+  <body>
+    <header class="main-header">
+      <h1>Cat Manager</h1>
+      <p>Perfil do seu gatinho</p>
+    </header>
 
-<body>
+    <main>
+      <a href="index.html">← Voltar ao painel</a>
 
-  <header class="main-header">
-    <h1>Cat Manager</h1>
-    <p>Perfil do seu gatinho</p>
-  </header>
+      <section id="catProfile">
+        <div class="profile-photo">
+          <img id="profileImage" src="" alt="Foto do gato" />
 
-  <main>
-
-    <a href="index.html">← Voltar ao painel</a>
-
-    <section id="catProfile">
-
-      <div class="profile-photo">
-        <img id="profileImage" src="" alt="Foto do gato">
-
-        <button id="changePhoto" type="button"
-          aria-label="Alterar foto" title="Alterar foto">
-        ✏️
-      </button>
-    </div>
-
-      <input type="file" id="photoInput" accept="image/*" hidden>
-        
-      <h2 id="profileName">Nome do gato</h2>
-
-      <div class="profile-info">
-
-        <h3>Informações gerais</h3>
-
-        <p id="profileAge"></p>
-        <p id="profileWeight"></p>
-        <p id="profileSex"></p>
-        <p id="profileBreed"></p>
-        <p id="profileBirth"></p>
-
-        <div id="profileObservations">
-          <strong>Observações</strong>
-          <p id="profileObservationText"></p>
+          <button
+            id="changePhoto"
+            type="button"
+            aria-label="Alterar foto"
+            title="Alterar foto"
+          >
+            ✏️
+          </button>
         </div>
 
-        <button id="editProfile" type="button">
-          Editar informações
-        </button>
+        <input type="file" id="photoInput" accept="image/*" hidden />
 
-        <form id="editProfileForm" hidden>
+        <h2 id="profileName">Nome do gato</h2>
 
-          <h3>Editar informações</h3>
+        <nav class="profile-tabs">
+          <button type="button" class="tab-button active" data-tab="generalTab">
+            Geral
+          </button>
+          <button type="button" class="tab-button" data-tab="healthTab">
+            Saúde
+          </button>
+          <button type="button" class="tab-button" data-tab="medicineTab">
+            Medicamentos
+          </button>
+          <button type="button" class="tab-button" data-tab="routineTab">
+            Rotina
+          </button>
+          <button type="button" class="tab-button" data-tab="behaviorTab">
+            Comportamento
+          </button>
+        </nav>
 
-          <div class="form-group">
-            <label for="editName">Nome:</label>
-            <input type="text" id="editName" required>
+        <div class="profile-info tab-painel" id="generalTab">
+          <h3>Informações gerais</h3>
+
+          <p id="profileAge"></p>
+          <p id="profileWeight"></p>
+          <p id="profileSex"></p>
+          <p id="profileBreed"></p>
+          <p id="profileBirth"></p>
+
+          <div id="profileObservations">
+            <strong>Observações</strong>
+            <p id="profileObservationText"></p>
           </div>
 
-          <div class="form-group">
-            <label for="editAge">Idade:</label>
-            <input type="text" id="editAge" required>
+          <button id="editProfile" type="button">Editar informações</button>
+
+          <form id="editProfileForm" hidden>
+            <h3>Editar informações</h3>
+
+            <div class="form-group">
+              <label for="editName">Nome:</label>
+              <input type="text" id="editName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editAge">Idade:</label>
+              <input type="text" id="editAge" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editWeight">Peso (kg):</label>
+              <input
+                type="number"
+                id="editWeight"
+                step="0.1"
+                min="0.1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="editSex">Sexo:</label>
+              <select id="editSex">
+                <option value="">Não informado</option>
+                <option value="Macho">Macho</option>
+                <option value="Fêmea">Fêmea</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editBreed">Raça:</label>
+              <input type="text" id="editBreed" placeholder="Ex: Siamês, SRD" />
+            </div>
+
+            <div class="form-group">
+              <label for="editBirth">Data de nascimento:</label>
+              <input type="date" id="editBirth" />
+            </div>
+
+            <div class="form-group">
+              <label for="editObservations">Observações:</label>
+              <textarea
+                id="editObservations"
+                placeholder="Informações importantes sobre o gatinho..."
+              ></textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="submit">Salvar informações</button>
+
+              <button type="button" id="cancelEdit" class="secondary-button">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <section class="tab-painel" id="healthTab" hidden>
+          <h3>Saúde e cuidados</h3>
+          <h4>Carteira de vacinação</h4>
+
+          <form id="vaccineForm">
+            <div class="form-group">
+              <label for="vaccineName">Nome da vacina:</label>
+              <input
+                type="text"
+                id="vaccineName"
+                placeholder="Ex: V4, V5, Antirrábica"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="vaccineDate">Data da aplicação:</label>
+              <input type="date" id="vaccineDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="vaccineNextDate">Próxima dose:</label>
+              <input type="date" id="vaccineNextDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="vaccineNotes">Observações:</label>
+              <textarea
+                id="vaccineNotes"
+                placeholder="Lote, clínica, reação ou outras informações..."
+              ></textarea>
+            </div>
+
+            <button type="submit">Salvar vacina</button>
+          </form>
+
+          <div id="vaccineList">
+            <h4>Vacinas cadastradas</h4>
+            <p id="emptyVaccines">Nenhuma vacina cadastrada.</p>
           </div>
+        </section>
 
-          <div class="form-group">
-            <label for="editWeight">Peso (kg):</label>
-            <input type="number" id="editWeight"
-              step="0.1" min="0.1" required>
+        <section class="tab-painel" id="medicineTab" hidden>
+          <h3>Controle de medicamentos</h3>
+          <form id="medicineForm">
+            <div class="form-group">
+              <label for="medicineName">Nome do medicamento:</label>
+              <input
+                type="text"
+                id="medicineName"
+                placeholder="Ex: Prednisolona"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="medicineDosage">Dosagem:</label>
+              <input
+                type="text"
+                id="medicineDosage"
+                placeholder="Ex: 5 mg, 1 comprimido, 2 ml"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="medicineFrequency">Frequência:</label>
+              <input
+                type="text"
+                id="medicineFrequency"
+                placeholder="Ex: 1 vez ao dia, a cada 12 horas"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="medicineStart">Data de início:</label>
+              <input type="date" id="medicineStart" required />
+            </div>
+
+            <div class="form-group">
+              <label for="medicineEnd">Data de término:</label>
+              <input type="date" id="medicineEnd" />
+            </div>
+
+            <div class="form-group">
+              <label for="medicineNotes">Observações:</label>
+              <textarea
+                id="medicineNotes"
+                placeholder="Motivo do uso, orientações veterinárias..."
+              ></textarea>
+            </div>
+
+            <button type="submit">Salvar medicamento</button>
+          </form>
+
+          <div id="medicineList">
+            <h4>Medicamentos cadastrados</h4>
+            <p>Nenhum medicamento cadastrado.</p>
           </div>
+        </section>
 
-          <div class="form-group">
-            <label for="editSex">Sexo:</label>
-            <select id="editSex">
-              <option value="">Não informado</option>
-              <option value="Macho">Macho</option>
-              <option value="Fêmea">Fêmea</option>
-            </select>
+        <section class="tab-painel" id="routineTab" hidden>
+          <h3>Rotina felina</h3>
+
+          <form id="routineForm">
+            <div class="form-group">
+              <label for="routineFood">Alimentação:</label>
+              <input
+                type="text"
+                id="routineFood"
+                placeholder="Ex: Ração Quatree Supreme"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="routineAmount">Quantidade oferecida:</label>
+              <input
+                type="text"
+                id="routineAmount"
+                placeholder="Ex: 50 g por dia"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="routineTimes">Horários das refeições:</label>
+              <input
+                type="text"
+                id="routineTimes"
+                placeholder="Ex: 7h, 13h e 19h"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="routineHygiene">Rotina de higiene:</label>
+              <textarea
+                id="routineHygiene"
+                placeholder="Ex: Limpeza da caixa de areia 2 vezes ao dia..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="routineActivities">Brincadeiras e atividades:</label>
+              <textarea
+                id="routineActivities"
+                placeholder="Ex: Brincar com varinha por 15 minutos..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="routineNotes">Outras observações:</label>
+              <textarea
+                id="routineNotes"
+                placeholder="Outros cuidados e informações importantes..."
+              ></textarea>
+            </div>
+
+            <button type="submit">Salvar rotina</button>
+          </form>
+
+          <div id="routineList">
+            <h4>Rotina cadastrada</h4>
+            <p>Nenhuma rotina cadastrada.</p>
           </div>
+        </section>
 
-          <div class="form-group">
-            <label for="editBreed">Raça:</label>
-            <input type="text" id="editBreed"
-              placeholder="Ex: Siamês, SRD">
+        <section class="tab-painel" id="behaviorTab" hidden>
+          <h3>Comportamento e personalidade</h3>
+
+          <form id="behaviorForm">
+            <div class="form-group">
+              <label for="behaviorPersonality">Personalidade:</label>
+              <textarea
+                id="behaviorPersonality"
+                placeholder="Ex: Carinhoso, independente, brincalhão..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="behaviorFears">Medos e situações de estresse:</label>
+              <textarea
+                id="behaviorFears"
+                placeholder="Ex: Medo de visitas, barulhos altos..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="behaviorPreferences"
+                >Preferências e brincadeiras:</label
+              >
+              <textarea
+                id="behaviorPreferences"
+                placeholder="Ex: Gosta de bolinhas, caixas e carinho..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="behaviorSocial"
+                >Convivência com outros animais:</label
+              >
+              <textarea
+                id="behaviorSocial"
+                placeholder="Ex: Convive bem com outros gatos..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="behaviorHabits">Hábitos e comportamentos:</label>
+              <textarea
+                id="behaviorHabits"
+                placeholder="Ex: Dorme bastante, gosta de lugares altos..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="behaviorNotes">Outras observações:</label>
+              <textarea
+                id="behaviorNotes"
+                placeholder="Outras características importantes..."
+              ></textarea>
+            </div>
+
+            <button type="submit">Salvar comportamento</button>
+          </form>
+
+          <div id="behaviorList">
+            <h4>Informações cadastradas</h4>
+            <p>Nenhuma informação cadastrada.</p>
           </div>
+        </section>
+      </section>
+    </main>
 
-          <div class="form-group">
-            <label for="editBirth">Data de nascimento:</label>
-            <input type="date" id="editBirth">
-          </div>
-
-          <div class="form-group">
-            <label for="editObservations">Observações:</label>
-            <textarea id="editObservations"
-              placeholder="Informações importantes sobre o gatinho..."></textarea>
-          </div>
-
-          <div class="form-buttons">
-            <button type="submit">Salvar informações</button>
-
-            <button type="button" id="cancelEdit"
-              class="secondary-button">
-              Cancelar
-            </button>
-          </div>
-
-        </form>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <script src="perfil.js"></script>
-
-</body>
+    <script src="perfil.js"></script>
+  </body>
 </html>
